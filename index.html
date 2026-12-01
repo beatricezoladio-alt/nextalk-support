@@ -317,3 +317,525 @@
 
     <header>
         <div class="nav-container">
+            <!-- Modification du logo principal du header -->
+            <div class="brand">
+                <div class="logo-circle">N</div>
+                Nextalk<span>.</span>
+            </div>
+
+            <!-- Bouton Paramètres en haut à droite -->
+            <button type="button" class="settings-btn" id="settingsBtn" onclick="toggleSettingsPanel(event)">
+                ⚙️ <span id="settingsBtnLabel">Paramètres</span>
+            </button>
+
+            <div class="settings-panel" id="settingsPanel">
+                <h4 id="settingsTitle">Paramètres</h4>
+                <div class="settings-group">
+                    <label for="langSelect" id="langLabel">Langue</label>
+                    <select id="langSelect" onchange="changeAppLanguage(this.value)">
+                        <option value="fr">Français</option>
+                        <option value="en">Anglais (English)</option>
+                        <option value="pt">Portugais (Português)</option>
+                        <option value="es">Espagnol (Español)</option>
+                        <option value="zh">Chinois (中文)</option>
+                    </select>
+                </div>
+                <div class="settings-group">
+                    <label for="voiceSelect" id="voiceLabel">Voix</label>
+                    <select id="voiceSelect" onchange="changeAppVoice(this.value)">
+                        <option value="">Voix par défaut</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1 id="heroTitle">Découvrez l'écosystème Nextalk</h1>
+            <p id="heroDesc">La Super App qui combine messagerie ultra-sécurisée, réseau social et marketplace avec paiement sécurisé.</p>
+            <a href="#" class="btn-download" id="downloadBtn">Télécharger l'application</a>
+        </section>
+
+        <section class="chatbot-container">
+            <div class="chatbot-header">
+                <!-- Modification du logo du chatbot -->
+                <div class="avatar">N</div>
+                <div>
+                    <h3 id="botHeaderTitle">Assistant Nextalk</h3>
+                    <p id="botHeaderSub">Posez-moi n'importe quelle question sur l'application</p>
+                </div>
+            </div>
+            
+            <div class="chat-window" id="chatWindow">
+                <div class="message bot" id="welcomeMessage">
+                    Bonjour ! Je suis l'assistant officiel de Nextalk. Je connais toutes les fonctionnalités de l'application. Que voulez-vous savoir ? (Ex: "Donne-moi tous les détails de Nextalk", "Comment acheter ?", "Qui est le propriétaire ?")
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="userInput" placeholder="Posez votre question ici..." onkeypress="handleKeyPress(event)" />
+                <button onclick="sendMessage()">➤</button>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footerText">
+        &copy; 2026 Nextalk. Créé par Matumona Makiese Innocent. Tous droits réservés.
+    </footer>
+
+    <script>
+        const chatWindow = document.getElementById("chatWindow");
+        const userInput = document.getElementById("userInput");
+        const settingsPanel = document.getElementById("settingsPanel");
+        const voiceSelect = document.getElementById("voiceSelect");
+
+        let currentLang = "fr";
+        let selectedVoiceName = "";
+
+        const langLocaleMap = {
+            fr: "fr-FR",
+            en: "en-US",
+            pt: "pt-PT",
+            es: "es-ES",
+            zh: "zh-CN"
+        };
+
+        const uiTranslations = {
+            fr: {
+                settingsBtn: "Paramètres",
+                settingsTitle: "Paramètres",
+                langLabel: "Langue",
+                voiceLabel: "Voix",
+                defaultVoice: "Voix par défaut",
+                heroTitle: "Découvrez l'écosystème Nextalk",
+                heroDesc: "La Super App qui combine messagerie ultra-sécurisée, réseau social et marketplace avec paiement sécurisé.",
+                downloadBtn: "Télécharger l'application",
+                botTitle: "Assistant Nextalk",
+                botSub: "Posez-moi n'importe quelle question sur l'application",
+                welcome: 'Bonjour ! Je suis l\'assistant officiel de Nextalk. Je connais toutes les fonctionnalités de l\'application. Que voulez-vous savoir ? (Ex: "Donne-moi tous les détails de Nextalk", "Comment acheter ?", "Qui est le propriétaire ?")',
+                placeholder: "Posez votre question ici...",
+                footer: "&copy; 2026 Nextalk. Créé par Matumona Makiese Innocent. Tous droits réservés."
+            },
+            en: {
+                settingsBtn: "Settings",
+                settingsTitle: "Settings",
+                langLabel: "Language",
+                voiceLabel: "Voice",
+                defaultVoice: "Default voice",
+                heroTitle: "Discover the Nextalk Ecosystem",
+                heroDesc: "The Super App combining ultra-secure messaging, social network, and marketplace with secure payment.",
+                downloadBtn: "Download the app",
+                botTitle: "Nextalk Assistant",
+                botSub: "Ask me any question about the application",
+                welcome: 'Hello! I am the official Nextalk assistant. I know all the features of the application. What would you like to know? (Ex: "Give me all details of Nextalk", "How to buy?", "Who is the owner?")',
+                placeholder: "Ask your question here...",
+                footer: "&copy; 2026 Nextalk. Created by Matumona Makiese Innocent. All rights reserved."
+            },
+            pt: {
+                settingsBtn: "Definições",
+                settingsTitle: "Definições",
+                langLabel: "Idioma",
+                voiceLabel: "Voz",
+                defaultVoice: "Voz padrão",
+                heroTitle: "Descubra o ecossistema Nextalk",
+                heroDesc: "A Super App que combina mensagens ultra-seguras, rede social e marketplace com pagamento seguro.",
+                downloadBtn: "Baixar o aplicativo",
+                botTitle: "Assistente Nextalk",
+                botSub: "Faça-me qualquer pergunta sobre o aplicativo",
+                welcome: 'Olá! Sou o assistente oficial do Nextalk. Conheço todas as funcionalidades do aplicativo. O que você gostaria de saber? (Ex: "Dê-me todos os detalhes do Nextalk", "Como comprar?", "Quem é o proprietário?")',
+                placeholder: "Digite sua pergunta aqui...",
+                footer: "&copy; 2026 Nextalk. Criado por Matumona Makiese Innocent. Todos os direitos reservados."
+            },
+            es: {
+                settingsBtn: "Ajustes",
+                settingsTitle: "Ajustes",
+                langLabel: "Idioma",
+                voiceLabel: "Voz",
+                defaultVoice: "Voz predeterminada",
+                heroTitle: "Descubre el ecosistema Nextalk",
+                heroDesc: "La Super App que combina mensajería ultrasegura, red social y marketplace con pago seguro.",
+                downloadBtn: "Descargar la aplicación",
+                botTitle: "Asistente Nextalk",
+                botSub: "Hazme cualquier pregunta sobre la aplicación",
+                welcome: '¡Hola! Soy el asistente oficial de Nextalk. Conozco todas las funciones de la aplicación. ¿Qué quieres saber? (Ej: "Dame todos los detalles de Nextalk", "¿Cómo comprar?", "¿Quién es el propietario?")',
+                placeholder: "Escribe tu pregunta aquí...",
+                footer: "&copy; 2026 Nextalk. Creado por Matumona Makiese Innocent. Todos los derechos reservados."
+            },
+            zh: {
+                settingsBtn: "设置",
+                settingsTitle: "设置",
+                langLabel: "语言",
+                voiceLabel: "语音",
+                defaultVoice: "默认语音",
+                heroTitle: "探索 Nextalk 生态系统",
+                heroDesc: "集超安全通讯、社交网络和安全支付集市于一体的超级应用。",
+                downloadBtn: "下载应用",
+                botTitle: "Nextalk 助手",
+                botSub: "随时向我询问有关应用的任何问题",
+                welcome: '你好！我是 Nextalk 官方助手。我了解应用的所有功能。你想了解什么？（例如：“给我 Nextalk 的所有详细信息”、“如何购买？”、“所有者是谁？”）',
+                placeholder: "在这里输入你的问题...",
+                footer: "&copy; 2026 Nextalk。由 Matumona Makiese Innocent 创建。保留所有权利。"
+            }
+        };
+
+        function toggleSettingsPanel(event) {
+            if (event) event.stopPropagation();
+            settingsPanel.classList.toggle("open");
+            populateVoices();
+        }
+
+        document.addEventListener("click", function(event) {
+            if (settingsPanel.classList.contains("open") && !settingsPanel.contains(event.target)) {
+                settingsPanel.classList.remove("open");
+            }
+        });
+
+        function populateVoices() {
+            if (!("speechSynthesis" in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            const t = uiTranslations[currentLang] || uiTranslations.fr;
+            const prevSelection = selectedVoiceName;
+
+            voiceSelect.innerHTML = "";
+            const defaultOpt = document.createElement("option");
+            defaultOpt.value = "";
+            defaultOpt.textContent = t.defaultVoice;
+            voiceSelect.appendChild(defaultOpt);
+
+            voices.forEach((voice) => {
+                const opt = document.createElement("option");
+                opt.value = voice.name;
+                opt.textContent = `${voice.name} (${voice.lang})`;
+                if (voice.name === prevSelection) {
+                    opt.selected = true;
+                }
+                voiceSelect.appendChild(opt);
+            });
+        }
+
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.onvoiceschanged = populateVoices;
+            populateVoices();
+        }
+
+        function changeAppVoice(voiceName) {
+            selectedVoiceName = voiceName;
+        }
+
+        function changeAppLanguage(lang) {
+            currentLang = lang;
+            const t = uiTranslations[lang] || uiTranslations.fr;
+            document.documentElement.lang = lang;
+
+            document.getElementById("settingsBtnLabel").textContent = t.settingsBtn;
+            document.getElementById("settingsTitle").textContent = t.settingsTitle;
+            document.getElementById("langLabel").textContent = t.langLabel;
+            document.getElementById("voiceLabel").textContent = t.voiceLabel;
+            document.getElementById("heroTitle").textContent = t.heroTitle;
+            document.getElementById("heroDesc").textContent = t.heroDesc;
+            document.getElementById("downloadBtn").textContent = t.downloadBtn;
+            document.getElementById("botHeaderTitle").textContent = t.botTitle;
+            document.getElementById("botHeaderSub").textContent = t.botSub;
+            document.getElementById("welcomeMessage").innerHTML = t.welcome;
+            userInput.placeholder = t.placeholder;
+            document.getElementById("footerText").innerHTML = t.footer;
+
+            populateVoices();
+        }
+
+        // --- FONCTION POUR LIRE LE TEXTE À VOIX HAUTE (TTS) ---
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                let cleanText = text.replace(/<[^>]*>?/gm, '');
+                
+                let utterance = new SpeechSynthesisUtterance(cleanText);
+                utterance.lang = langLocaleMap[currentLang] || 'fr-FR';
+                utterance.rate = 1.0; 
+                utterance.pitch = 1.0;
+
+                if (selectedVoiceName) {
+                    const voices = window.speechSynthesis.getVoices();
+                    const chosenVoice = voices.find(v => v.name === selectedVoiceName);
+                    if (chosenVoice) {
+                        utterance.voice = chosenVoice;
+                    }
+                }
+                
+                window.speechSynthesis.cancel(); 
+                window.speechSynthesis.speak(utterance); 
+            }
+        }
+
+        // --- FONCTION POUR AFFICHER LE MESSAGE AVEC EFFET DE FRAPPE ---
+        function appendMessage(text, sender) {
+            const msgDiv = document.createElement("div");
+            msgDiv.className = `message ${sender}`;
+            chatWindow.appendChild(msgDiv);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+
+            if (sender === "user") {
+                msgDiv.innerHTML = text;
+            } else {
+                let words = text.split(" ");
+                let i = 0;
+                
+                let typingInterval = setInterval(() => {
+                    if (i < words.length) {
+                        msgDiv.innerHTML += words[i] + " ";
+                        chatWindow.scrollTop = chatWindow.scrollHeight;
+                        i++;
+                    } else {
+                        clearInterval(typingInterval);
+                        let formattedText = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                        msgDiv.innerHTML = formattedText;
+                        chatWindow.scrollTop = chatWindow.scrollHeight;
+                        
+                        speakText(formattedText);
+                    }
+                }, 80); 
+            }
+        }
+
+        // --- LE CERVEAU DU CHATBOT ---
+        function getBotResponse(message) {
+            const msg = message.toLowerCase();
+
+            function hasWords(words) {
+                return words.some(word => msg.includes(word));
+            }
+
+            // 1. DÉTAILS, CONCEPTION, UTILITÉ, IMPORTANCE ET FONCTIONNALITÉS
+            if (hasWords([
+                "toutes les fonctionnalités", "tout les fonctions", "écosystème", "ecosysteme",
+                "tout détaillé", "tout les details", "tous les détails", "tous les details",
+                "donne moi tout", "donne-moi tout", "presentation", "présentation",
+                "explique tout", "explique moi", "c'est quoi nextalk", "qu'est-ce que nextalk",
+                "que fait nextalk", "liste", "module", "avantage", "avantages",
+                "details", "détails", "detaille", "détaillé", "touts", "toutes",
+                "conception", "conceptions", "concevoir", "architecture", "comment ça marche",
+                "comment ca marche", "fonctionnement", "aperçu", "apercu", "description",
+                "spécifications", "specifications", "caractéristiques", "caracteristiques",
+                "structure", "organisation", "principe",
+                "utilité", "utilite", "utile", "à quoi ça sert", "a quoi ca sert",
+                "à quoi sert", "a quoi sert", "objectif", "objectifs", "but", "usage",
+                "utilisation", "fonction", "rôle", "role", "service", "finalité", "finalite",
+                "cas d'usage", "importance", "intérêt", "interet", "valeur", "bénéfice",
+                "benefice", "pourquoi c'est utile", "pourquoi c est utile", "impact",
+                "atout", "atouts", "point fort", "points forts", "pertinence",
+                "multilingue", "langue", "langues", "50 langues", "hors ligne", "hors-ligne",
+                "favoris", "favori", "épingler", "epingler", "mention", "mentions",
+                "like", "likes", "commentaire", "commentaires", "suivi", "suivis", "follower", "followers"
+            ])) {
+                if (currentLang === "en") {
+                    return `Here are the full details of **Nextalk** (design, purpose, and importance):<br><br>
+                    <ul>
+                        <li><strong>1. Shop, Selling, Buying & Marketplace:</strong> Create and manage your shop (storefront / catalog), list products or services, buy easily, and enjoy a Marketplace protected by Escrow (5% commission and dispute handling).</li>
+                        <li><strong>2. Security & Smart Connection:</strong> Anti-screenshot protection, Vault (personal/private mode, sensitive chat mode, protected access mode), plus smart internet & smart offline mode when network is slow or disconnected.</li>
+                        <li><strong>3. Customization & Multilingual:</strong> Theme switching (light/dark), colors, gallery photos, and multilingual support (up to 50 languages).</li>
+                        <li><strong>4. Communication & Social Life:</strong> Messaging, file/folder sharing (PDF, ZIP, documents), calls, Stories, friends, and video/news feed.</li>
+                        <li><strong>5. Social Interactions & Organization:</strong> Followers, likes, comments, mentions (@name), pinning important messages, and saving favorites.</li>
+                        <li><strong>6. Ads & Banners:</strong> <strong>$5/week</strong> for national visibility and <strong>$10/week</strong> for international visibility.</li>
+                    </ul>`;
+                }
+                if (currentLang === "pt") {
+                    return `Aqui estão os detalhes completos do **Nextalk** (conceção, utilidade e importância):<br><br>
+                    <ul>
+                        <li><strong>1. Loja, Venda, Compra e Marketplace:</strong> Crie e gerencie sua loja, publique produtos ou serviços, compre com facilidade e use o Marketplace com custódia (Escrow, 5% de comissão e gestão de disputas).</li>
+                        <li><strong>2. Segurança e Conexão Inteligente:</strong> Proteção anti-captura de ecrã, Cofre (pessoal/privado, conversas sensíveis, acesso protegido) e modo online/offline inteligente.</li>
+                        <li><strong>3. Personalização e Multilingue:</strong> Temas claro/escuro, cores, fotos da galeria e suporte multilingue (até 50 idiomas).</li>
+                        <li><strong>4. Comunicação e Vida Social:</strong> Mensagens, partilha de ficheiros/pastas, chamadas, Stories, amigos e feed de vídeos/notícias.</li>
+                        <li><strong>5. Interações Sociais e Organização:</strong> Seguidores, likes, comentários, menções (@nome), fixar mensagens e favoritos.</li>
+                        <li><strong>6. Anúncios e Banners:</strong> <strong>5 $/semana</strong> para visibilidade nacional e <strong>10 $/semana</strong> para visibilidade internacional.</li>
+                    </ul>`;
+                }
+                if (currentLang === "es") {
+                    return `Aquí tienes los detalles completos de **Nextalk** (diseño, utilidad e importancia):<br><br>
+                    <ul>
+                        <li><strong>1. Tienda, Venta, Compra y Marketplace:</strong> Crea y gestiona tu tienda, publica productos o servicios, compra fácilmente y usa el Marketplace con custodia (Escrow, 5% de comisión y gestión de disputas).</li>
+                        <li><strong>2. Seguridad y Conexión Inteligente:</strong> Protección anticaptura, Bóveda (modo personal/privado, mensajes sensibles, acceso protegido) y modo inteligente con/sin conexión.</li>
+                        <li><strong>3. Personalización y Multilingüe:</strong> Temas claro/oscuro, colores, fotos de galería y soporte multilingüe (hasta 50 idiomas).</li>
+                        <li><strong>4. Comunicación y Vida Social:</strong> Mensajería, envío de archivos/carpetas, llamadas, Stories, amigos y feed de videos/novedades.</li>
+                        <li><strong>5. Interacciones Sociales y Organización:</strong> Seguidores, likes, comentarios, menciones (@nombre), fijar mensajes y favoritos.</li>
+                        <li><strong>6. Publicidad y Banners:</strong> <strong>5 $/semana</strong> para visibilidad nacional y <strong>10 $/semana</strong> para visibilidad internacional.</li>
+                    </ul>`;
+                }
+                if (currentLang === "zh") {
+                    return `以下是 **Nextalk** 的完整详情（设计、用途与价值）：<br><br>
+                    <ul>
+                        <li><strong>1. 店铺、销售、购买与集市：</strong>创建并管理店铺、上架商品或服务、轻松下单，并通过担保交易（Escrow，5% 佣金与纠纷处理）保障交易安全。</li>
+                        <li><strong>2. 安全与智能连接：</strong>防截屏保护、保险箱（个人/私密模式、敏感会话模式、受保护访问模式），以及弱网或离线智能模式。</li>
+                        <li><strong>3. 个性化与多语言：</strong>深色/浅色主题、颜色调整、相册图片，以及多语言支持（最多 50 种语言）。</li>
+                        <li><strong>4. 沟通与社交生活：</strong>即时消息、文件/文件夹分享、通话、快拍（Stories）、好友以及视频/动态信息流。</li>
+                        <li><strong>5. 社交互动与整理：</strong>关注/粉丝、点赞、评论、提及（@名称）、置顶重要消息与收藏。</li>
+                        <li><strong>6. 广告与横幅：</strong>国家级曝光 <strong>5 美元/周</strong>，国际级曝光 <strong>10 美元/周</strong>。</li>
+                    </ul>`;
+                }
+                return `Voici les détails complets de **Nextalk** (conception, utilité et importance) :<br><br>
+                <ul>
+                    <li><strong>1. Boutique, Vente, Achat & Marketplace :</strong><br>
+                    - <strong>Boutique :</strong> Permet à un utilisateur ou un commerçant de créer et gérer son propre espace de vente dans l'application pour présenter ses articles, organiser son catalogue et se faire connaître.<br>
+                    - <strong>Vente :</strong> Donne aux vendeurs la possibilité de mettre des produits ou services en ligne, d'afficher leurs informations et de recevoir des demandes ou commandes directement depuis l'application.<br>
+                    - <strong>Achat :</strong> Permet aux acheteurs de parcourir les articles proposés, de comparer ou choisir ce qui leur convient et de passer commande simplement au même endroit.<br>
+                    - <strong>Marketplace :</strong> Rassemble l'ensemble des boutiques, produits, ventes et achats dans un grand espace commun où chacun peut découvrir des offres, faire des affaires et interagir avec les vendeurs.</li>
+                    <li><strong>2. Sécurité & Connexion : Anti-capture et Mode Intelligent / Hors Ligne Intelligent :</strong><br>
+                    - <strong>Anti-capture :</strong> Protège les échanges ou contenus sensibles en limitant ou bloquant les captures d'écran, afin de préserver davantage la vie privée et la confidentialité des utilisateurs.<br>
+                    - <strong>Mode internet intelligent & mode hors ligne intelligent :</strong> Adapte le comportement de l'application selon l'état de la connexion. Quand le réseau est lent, instable ou coupé, l'application cherche à rester utilisable, à limiter les blocages et à gérer intelligemment les données ou les actions en attente plutôt que de laisser l'utilisateur face à un écran vide ou un plantage.</li>
+                    <li><strong>3. Personnalisation : Thèmes, Couleurs, Galerie & Multilingue :</strong><br>
+                    - <strong>Changement de thème, couleurs et photos de galerie :</strong> L'utilisateur ne se contente pas d'un affichage figé : il peut passer d'un thème à un autre (comme le mode clair ou sombre), ajuster les couleurs et choisir des photos depuis sa galerie pour personnaliser l'apparence selon ses goûts.<br>
+                    - <strong>Multilingue (jusqu'à 50 langues) :</strong> L'application est pensée pour s'adapter à différentes langues (notamment jusqu'à 50 langues différentes) afin que chacun puisse naviguer et comprendre l'interface dans une langue qui lui est familière.</li>
+                    <li><strong>4. Communication & Vie Sociale : Messagerie, Fichiers/Dossiers, Appels, Stories, Amis & Vidéos :</strong><br>
+                    - <strong>Messagerie et partage de fichiers (PDF, dossiers, etc.) :</strong> Permet de discuter par messages tout en envoyant facilement des documents PDF, des fichiers ou des dossiers complets sans quitter l'application.<br>
+                    - <strong>Appels :</strong> Permet de passer des appels depuis l'application pour échanger en direct avec ses contacts quand un simple message écrit ne suffit plus.<br>
+                    - <strong>Stories :</strong> Permet de partager des moments rapides ou des actualités du quotidien de façon visuelle et éphémère avec son entourage.<br>
+                    - <strong>Amis :</strong> Permet d'ajouter des contacts, de retrouver des connaissances, d'envoyer ou accepter des invitations et de construire son réseau dans l'application.<br>
+                    - <strong>Vidéos / Fil d'actualité :</strong> Offre un espace de découverte où les utilisateurs peuvent regarder des vidéos, suivre du contenu et rester connectés à ce qui se passe dans l'application.</li>
+                    <li><strong>5. Coffre-fort (et ses modèles d'utilisation) :</strong><br>
+                    - <strong>Coffre-fort :</strong> C'est un espace sécurisé à l'intérieur de l'application où l'utilisateur peut ranger des éléments sensibles ou importants (messages privés, fichiers, documents, photos ou notes qu'il ne veut pas laisser visibles au premier coup d'œil).<br>
+                    - <strong>Modèle personnel / privé :</strong> Garde à l'abri ses propres fichiers, documents importants ou contenus sensibles sur son compte.<br>
+                    - <strong>Modèle conversation / messages sensibles :</strong> Protège ou isole certains échanges ou éléments confidentiels afin qu'ils restent discrets.<br>
+                    - <strong>Modèle accès protégé :</strong> Exige une vérification ou un verrouillage dédié pour ouvrir le coffre-fort, renforçant la confidentialité même si quelqu'un prend le téléphone en main.</li>
+                    <li><strong>6. Interactions sociales : Suivis (Followers), Likes, Commentaires & Mentions :</strong><br>
+                    - <strong>Suivis / Followers :</strong> Permet aux utilisateurs de suivre des personnes, des créateurs ou des boutiques pour recevoir leurs nouveautés, publications ou annonces, et de bâtir une communauté d'abonnés/followers.<br>
+                    - <strong>Likes :</strong> Permet d'exprimer rapidement son appréciation ou son soutien sur une publication, une vidéo, une story ou un contenu en un clic.<br>
+                    - <strong>Commentaires :</strong> Donne la possibilité de réagir plus en détail sous une publication ou une vidéo, de poser des questions (par exemple à un vendeur ou un créateur) et de lancer des discussions.<br>
+                    - <strong>Mentions :</strong> Permet de citer ou d'interpeller directement un autre utilisateur (par exemple avec @nom) dans une discussion ou un commentaire pour attirer son attention sur un message ou une publication précise.</li>
+                    <li><strong>7. Organisation dans les échanges : Épingler et Mettre en favoris un message :</strong><br>
+                    - <strong>Épingler un message :</strong> Permet de garder un message important bien en évidence en haut d'une conversation ou d'un espace d'échange (par exemple une consigne, une adresse, un numéro, un accord ou une information clé) afin que tout le monde le retrouve immédiatement sans faire défiler tout l'historique.<br>
+                    - <strong>Mettre un message en favoris :</strong> Permet à l'utilisateur de sauvegarder de côté un message utile pour lui personnellement (un lien, un détail de commande, une information importante) afin de le retrouver facilement plus tard dans ses favoris.</li>
+                    <li><strong>8. Publicités et bannières publicitaires :</strong><br>
+                    - Les bannières publicitaires et publicités permettent de mettre en avant une boutique, un produit, un service ou une annonce dans l'application. Le tarif est de <strong>5 $</strong> pour une visibilité nationale pendant une semaine, et de <strong>10 $</strong> pour une visibilité internationale pendant une semaine.</li>
+                </ul>`;
+            }
+
+            // 2. CRÉATEUR
+            if (hasWords(["créateur", "créé", "création", "développeur", "développement", "propriétaire", "proprietaire", "patron", "boss", "fondateur", "concepteur", "inventeur", "auteur", "qui a fait", "qui a développé", "qui appartient", "appartient", "matumona", "innocent", "makiese"])) {
+                if (currentLang === "en") return "The owner and creator of Nextalk is **Matumona Makiese Innocent**, who built the mobile app and website after **2.5 months** of intensive development.";
+                if (currentLang === "pt") return "O proprietário e criador do Nextalk é **Matumona Makiese Innocent**, que desenvolveu o aplicativo móvel e o site após **2 meses e meio** de desenvolvimento intensivo.";
+                if (currentLang === "es") return "El propietario y creador de Nextalk es **Matumona Makiese Innocent**, quien desarrolló la aplicación móvil y el sitio web tras **2 meses y medio** de desarrollo intensivo.";
+                if (currentLang === "zh") return "Nextalk 的所有者和创作者是 **Matumona Makiese Innocent**，经过 **两个半月** 的高强度开发完成了移动应用和网站。";
+                return "Le propriétaire et créateur de Nextalk est **Matumona Makiese Innocent**. Il a entièrement développé l'application mobile et ce site web. C'est le fruit d'un travail colossal de **2 mois et demi** de développement intensif.";
+            }
+
+            // 3. MARKETPLACE
+            if (hasWords(["acheter", "achat", "achete", "vendre", "vente", "vendeur", "commander", "commande", "boutique", "magasin", "marketplace", "article", "produit", "panier", "payer", "paiement", "séquestre", "sequestre", "escrow", "litige", "arnaqué", "arnaquer", "remboursement", "rembourser", "commission", "5%", "5 %", "transaction"])) {
+                if (currentLang === "en") return "Nextalk's Marketplace uses **Escrow** protection: funds are held securely until the buyer confirms delivery, with a **5%** commission and dispute resolution.";
+                if (currentLang === "pt") return "O Marketplace do Nextalk utiliza **Escrow**: o valor fica retido com segurança até o comprador confirmar a entrega, com comissão de **5%** e resolução de disputas.";
+                if (currentLang === "es") return "El Marketplace de Nextalk utiliza **Escrow**: el dinero se retiene de forma segura hasta que el comprador confirma la entrega, con una comisión del **5%** y gestión de disputas.";
+                if (currentLang === "zh") return "Nextalk 集市采用 **担保交易（Escrow）** 机制：买家确认收货前资金受平台托管，收取 **5%** 佣金并提供纠纷处理。";
+                return `La Marketplace de Nextalk est 100% sécurisée grâce au système de <strong>Séquestre (Escrow)</strong> :<br><br>
+1. Un vendeur crée sa boutique et met un article en ligne.<br>
+2. Un acheteur paie, mais <strong>l'argent est bloqué par Nextalk</strong> (il ne va pas directement au vendeur).<br>
+3. Le vendeur expédie l'article.<br>
+4. L'acheteur confirme la réception. L'argent est alors débloqué.<br><br>
+                Nextalk prélève automatiquement une <strong>commission de 5%</strong> sur chaque vente. En cas d'arnaque, l'acheteur peut ouvrir un <strong>litige</strong> et l'administrateur (le créateur) peut le rembourser.`;
+            }
+
+            // 4. SÉCURITÉ & COFFRE-FORT
+            if (hasWords(["sécurité", "securite", "sécurisé", "securise", "coffre", "coffre-fort", "vault", "cacher", "caché", "protéger", "proteger", "empreinte", "biométrie", "biometrie", "faceid", "pin", "code secret", "anti-capture", "anticapture", "capture", "pirater", "piratage", "verrou"])) {
+                if (currentLang === "en") return "Nextalk protects privacy with **anti-screenshot** blocking, **Vault** modes (personal/private, sensitive chats, protected access), and biometric/PIN security.";
+                if (currentLang === "pt") return "O Nextalk protege a privacidade com bloqueio **anti-captura**, modos de **Cofre** (pessoal/privado, conversas sensíveis, acesso protegido) e segurança biométrica/PIN.";
+                if (currentLang === "es") return "Nextalk protege la privacidad con bloqueo **anticaptura**, modos de **Bóveda** (personal/privado, mensajes sensibles, acceso protegido) y seguridad biométrica/PIN.";
+                if (currentLang === "zh") return "Nextalk 通过 **防截屏**、**保险箱**（个人/私密、敏感会话、受保护访问）以及生物识别/PIN 密码保护隐私。";
+                return `Nextalk place la sécurité au premier plan :<br>
+- <strong>Coffre-fort :</strong> C'est un espace sécurisé à l'intérieur de l'application où l'utilisateur peut ranger des éléments sensibles ou importants (messages privés, fichiers, documents, photos ou notes qu'il ne veut pas laisser visibles au premier coup d'œil).<br>
+- <strong>Modèle personnel / privé :</strong> Garde à l'abri ses propres fichiers, documents importants ou contenus sensibles sur son compte.<br>
+- <strong>Modèle conversation / messages sensibles :</strong> Protège ou isole certains échanges ou éléments confidentiels afin qu'ils restent discrets.<br>
+- <strong>Modèle accès protégé :</strong> Exige une vérification ou un verrouillage dédié pour ouvrir le coffre-fort, renforçant la confidentialité même si quelqu'un prend le téléphone en main.<br>
+- <strong>Verrouillage Biométrique :</strong> L'application se verrouille avec votre empreinte digitale ou FaceID.<br>
+- <strong>Anti-capture :</strong> Protège les échanges ou contenus sensibles en limitant ou bloquant les captures d'écran, afin de préserver davantage la vie privée et la confidentialité des utilisateurs.<br>
+- <strong>One-Tap Login :</strong> Reconnexion ultra-rapide et sécurisée sans retaper son mot de passe.`;
+            }
+
+            // 5. MESSAGERIE & ORGANISATION
+            if (hasWords(["message", "messages", "chat", "discussion", "discuter", "parler", "éphémère", "ephemere", "autodétruit", "autodetruit", "disparaître", "disparaitre", "fichier", "pdf", "word", "zip", "document", "dossier", "dossiers", "envoyer", "thème", "theme", "épingler", "epingler", "favoris", "favori", "quote", "répondre", "repondre", "programmé", "programme"])) {
+                if (currentLang === "en") return "Nextalk messaging supports ephemeral messages, sharing files and folders (PDF, documents), pinning messages, saving favorites, custom themes, and scheduled messages.";
+                if (currentLang === "pt") return "As mensagens do Nextalk suportam mensagens efémeras, partilha de ficheiros e pastas (PDF, documentos), fixar mensagens, favoritos, temas e mensagens agendadas.";
+                if (currentLang === "es") return "La mensajería de Nextalk admite mensajes efímeros, envío de archivos y carpetas (PDF, documentos), fijar mensajes, favoritos, temas y mensajes programados.";
+                if (currentLang === "zh") return "Nextalk 消息支持阅后即焚、分享文件与文件夹（PDF、文档）、置顶消息、收藏、主题定制以及定时消息。";
+                return `Le système de messagerie de Nextalk est très complet :<br>
+- <strong>Messages Éphémères :</strong> Envoyez des messages qui s'autodétruisent après lecture.<br>
+- <strong>Messagerie et partage de fichiers (PDF, dossiers, etc.) :</strong> Permet de discuter par messages tout en envoyant facilement des documents PDF, des fichiers ou des dossiers complets sans quitter l'application.<br>
+- <strong>Épingler un message :</strong> Permet de garder un message important bien en évidence en haut d'une conversation ou d'un espace d'échange (par exemple une consigne, une adresse, un numéro, un accord ou une information clé) afin que tout le monde le retrouve immédiatement sans faire défiler tout l'historique.<br>
+- <strong>Mettre un message en favoris :</strong> Permet à l'utilisateur de sauvegarder de côté un message utile pour lui personnellement (un lien, un détail de commande, une information importante) afin de le retrouver facilement plus tard dans ses favoris.<br>
+- <strong>Thèmes & Personnalisation :</strong> Personnalisez l'apparence, les couleurs et les thèmes de vos discussions.<br>
+- <strong>Mode Ne pas déranger & Messages Programmés :</strong> Coupez les notifications d'une conversation ou programmez l'envoi d'un message à l'heure souhaitée.`;
+            }
+
+            // 6. RÉSEAU SOCIAL
+            if (hasWords(["story", "stories", "feed", "fil", "actualité", "actualite", "publication", "post", "poster", "publier", "groupe", "groupes", "page", "pages", "abonné", "abonne", "follower", "followers", "suivi", "suivis", "like", "likes", "commentaire", "commentaires", "mention", "mentions", "ami", "amis", "réseau", "reseau", "social"])) {
+                if (currentLang === "en") return "Nextalk includes Stories, video/news feeds, friends, followers, likes, comments, and @mentions.";
+                if (currentLang === "pt") return "O Nextalk inclui Stories, feed de vídeos/notícias, amigos, seguidores, likes, comentários e menções (@).";
+                if (currentLang === "es") return "Nextalk incluye Stories, feed de videos/novedades, amigos, seguidores, likes, comentarios y menciones (@).";
+                if (currentLang === "zh") return "Nextalk 包含快拍、视频/动态信息流、好友、关注/粉丝、点赞、评论和 @提及。";
+                return `Nextalk intègre un véritable réseau social :<br>
+- <strong>Stories :</strong> Permet de partager des moments rapides ou des actualités du quotidien de façon visuelle et éphémère avec son entourage.<br>
+- <strong>Vidéos / Fil d'actualité :</strong> Offre un espace de découverte où les utilisateurs peuvent regarder des vidéos, suivre du contenu et rester connectés à ce qui se passe dans l'application.<br>
+- <strong>Suivis / Followers :</strong> Permet aux utilisateurs de suivre des personnes, des créateurs ou des boutiques pour recevoir leurs nouveautés, publications ou annonces, et de bâtir une communauté d'abonnés/followers.<br>
+- <strong>Likes :</strong> Permet d'exprimer rapidement son appréciation ou son soutien sur une publication, une vidéo, une story ou un contenu en un clic.<br>
+- <strong>Commentaires :</strong> Donne la possibilité de réagir plus en détail sous une publication ou une vidéo, de poser des questions (par exemple à un vendeur ou un créateur) et de lancer des discussions.<br>
+- <strong>Mentions :</strong> Permet de citer ou d'interpeller directement un autre utilisateur (par exemple avec @nom) dans une discussion ou un commentaire pour attirer son attention sur un message ou une publication précise.<br>
+- <strong>Amis :</strong> Permet d'ajouter des contacts, de retrouver des connaissances, d'envoyer ou accepter des invitations et de construire son réseau dans l'application.`;
+            }
+
+            // 7. PUBLICITÉS (5$ NATIONAL / 10$ INTERNATIONAL PAR SEMAINE)
+            if (hasWords(["pub", "pubs", "publicité", "publicite", "publicités", "publicites", "bannière", "banniere", "bannières", "bannieres", "sponsorisé", "sponsorise", "visibilité", "visibilite", "national", "international", "semaine", "admin", "administration", "administrateur", "gérer", "gerer", "modération", "moderation", "bannir", "bannissement"])) {
+                if (currentLang === "en") return "Ad banners on Nextalk cost **$5/week** for national visibility and **$10/week** for international visibility.";
+                if (currentLang === "pt") return "Os banners publicitários no Nextalk custam **5 $/semana** para visibilidade nacional e **10 $/semana** para visibilidade internacional.";
+                if (currentLang === "es") return "Los banners publicitarios en Nextalk cuestan **5 $/semana** para visibilidad nacional y **10 $/semana** para visibilidad internacional.";
+                if (currentLang === "zh") return "Nextalk 广告横幅价格为：国家级曝光 **5 美元/周**，国际级曝光 **10 美元/周**。";
+                return `Voici comment fonctionnent les publicités et bannières publicitaires sur Nextalk :<br>
+- <strong>Visibilité nationale :</strong> <strong>5 $</strong> pour une semaine.<br>
+- <strong>Visibilité internationale :</strong> <strong>10 $</strong> pour une semaine.<br><br>
+                Elles permettent de mettre en avant une boutique, un produit, un service ou une annonce, et sont gérées via le <strong>tableau de bord Administrateur</strong> (qui gère également les litiges et la modération).`;
+            }
+
+            // 8. CONTACT
+            if (hasWords(["contact", "contacter", "email", "e-mail", "mail", "joindre", "parler au support", "aide", "aider", "problème", "probleme", "bug", "erreur", "signaler"])) {
+                return "Pour contacter l'équipe ou le créateur directement, vous pouvez envoyer un email à : **innocentmakiese930@gmail.com**. Une réponse vous sera apportée dans les plus brefs délais.";
+            }
+
+            // 9. SALUTATIONS
+            if (hasWords(["bonjour", "salut", "bonsoir", "hello", "coucou", "hey", "yo"])) {
+                if (currentLang === "en") return "Hello! I am the official Nextalk assistant. Ask me about features, marketplace, or the creator.";
+                if (currentLang === "pt") return "Olá! Sou o assistente oficial do Nextalk. Pergunte-me sobre funcionalidades, marketplace ou o criador.";
+                if (currentLang === "es") return "¡Hola! Soy el asistente oficial de Nextalk. Pregúntame sobre funciones, marketplace o el creador.";
+                if (currentLang === "zh") return "你好！我是 Nextalk 官方助手。你可以问我关于功能、集市或创作者的问题。";
+                return "Bonjour ! Ravi de vous parler. Je suis l'assistant officiel de Nextalk. Vous pouvez me demander de vous expliquer toutes les fonctionnalités de l'application, comment acheter sur la marketplace, ou qui est le créateur. Que voulez-vous savoir ?";
+            }
+
+            // 10. REMERCIEMENTS
+            if (hasWords(["merci", "super", "génial", "genial", "parfait", "d'accord", "ok", "compris", "bien"])) {
+                if (currentLang === "en") return "You're very welcome! Feel free to ask more questions about Nextalk.";
+                if (currentLang === "pt") return "De nada! Pode fazer mais perguntas sobre o Nextalk.";
+                if (currentLang === "es") return "¡Con mucho gusto! Si tienes más preguntas sobre Nextalk, aquí estoy.";
+                if (currentLang === "zh") return "不客气！如果还有关于 Nextalk 的问题，随时告诉我。";
+                return "Avec grand plaisir ! Si vous avez d'autres questions sur l'écosystème Nextalk, n'hésitez pas. Vous pouvez aussi télécharger l'application pour commencer l'aventure.";
+            }
+
+            // RÉPONSE PAR DÉFAUT
+            return "Je n'ai pas bien compris votre question. Je suis programmé pour expliquer toutes les fonctionnalités de Nextalk. Vous pouvez essayer de me demander : <br>- 'Donne-moi tous les détails de Nextalk'<br>- 'Comment faire un achat ?'<br>- 'Qui est le propriétaire ?'<br>- 'Comment sécuriser mon compte ?'";
+        }
+
+        // --- FONCTIONS D'ENVOI ---
+        function sendMessage() {
+            const text = userInput.value.trim();
+            if (text === "") return;
+
+            appendMessage(text, "user");
+            userInput.value = "";
+
+            setTimeout(() => {
+                const response = getBotResponse(text);
+                appendMessage(response, "bot");
+            }, 800); 
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === "Enter") {
+                sendMessage();
+            }
+        }
+    </script>
+</body>
+</html>
