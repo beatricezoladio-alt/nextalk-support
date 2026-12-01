@@ -79,7 +79,7 @@
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
 
-        /* BOUTON ET PANNEAU PARAMÈTRES EN HAUT À DROITE */
+        /* BOUTON ET PANNEAU PARAMÈTRES EN HAUT À DROITE (ACTION FLUIDE) */
         .settings-btn {
             background-color: var(--bg-light);
             color: var(--text-dark);
@@ -92,14 +92,25 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            transition: background-color 0.2s ease, transform 0.15s ease;
         }
 
         .settings-btn:hover {
             background-color: var(--border);
         }
 
+        .settings-btn:active {
+            transform: scale(0.97);
+        }
+
         .settings-panel {
-            display: none;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px) scale(0.98);
+            transform-origin: top right;
+            transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                        visibility 0.22s ease;
             position: absolute;
             top: calc(100% + 10px);
             right: 0;
@@ -111,10 +122,14 @@
             padding: 16px;
             z-index: 200;
             text-align: left;
+            pointer-events: none;
         }
 
         .settings-panel.open {
-            display: block;
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
         }
 
         .settings-panel h4 {
@@ -125,6 +140,10 @@
 
         .settings-group {
             margin-bottom: 12px;
+        }
+
+        .settings-group:last-child {
+            margin-bottom: 0;
         }
 
         .settings-group label {
@@ -144,6 +163,7 @@
             color: var(--text-dark);
             background-color: var(--white);
             outline: none;
+            transition: border-color 0.2s ease;
         }
 
         .settings-group select:focus {
@@ -297,207 +317,3 @@
 
     <header>
         <div class="nav-container">
-            <!-- Modification du logo principal du header -->
-            <div class="brand">
-                <div class="logo-circle">N</div>
-                Nextalk<span>.</span>
-            </div>
-
-            <!-- Bouton Paramètres en haut à droite -->
-            <button type="button" class="settings-btn" id="settingsBtn" onclick="toggleSettingsPanel()">
-                ⚙️ <span id="settingsBtnLabel">Paramètres</span>
-            </button>
-
-            <div class="settings-panel" id="settingsPanel">
-                <h4 id="settingsTitle">Paramètres</h4>
-                <div class="settings-group">
-                    <label for="langSelect" id="langLabel">Langue</label>
-                    <select id="langSelect" onchange="changeAppLanguage(this.value)">
-                        <option value="fr">Français</option>
-                        <option value="en">Anglais (English)</option>
-                        <option value="pt">Portugais (Português)</option>
-                        <option value="es">Espagnol (Español)</option>
-                        <option value="zh">Chinois (中文)</option>
-                    </select>
-                </div>
-                <div class="settings-group">
-                    <label for="voiceSelect" id="voiceLabel">Voix</label>
-                    <select id="voiceSelect" onchange="changeAppVoice(this.value)">
-                        <option value="">Voix par défaut</option>
-                    </select>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <main>
-        <section class="hero">
-            <h1 id="heroTitle">Découvrez l'écosystème Nextalk</h1>
-            <p id="heroDesc">La Super App qui combine messagerie ultra-sécurisée, réseau social et marketplace avec paiement sécurisé.</p>
-            <a href="#" class="btn-download" id="downloadBtn">Télécharger l'application</a>
-        </section>
-
-        <section class="chatbot-container">
-            <div class="chatbot-header">
-                <!-- Modification du logo du chatbot -->
-                <div class="avatar">N</div>
-                <div>
-                    <h3 id="botHeaderTitle">Assistant Nextalk</h3>
-                    <p id="botHeaderSub">Posez-moi n'importe quelle question sur l'application</p>
-                </div>
-            </div>
-            
-            <div class="chat-window" id="chatWindow">
-                <div class="message bot" id="welcomeMessage">
-                    Bonjour ! Je suis l'assistant officiel de Nextalk. Je connais toutes les fonctionnalités de l'application. Que voulez-vous savoir ? (Ex: "Donne-moi tous les détails de Nextalk", "Comment acheter ?", "Qui est le propriétaire ?")
-                </div>
-            </div>
-
-            <div class="chat-input-area">
-                <input type="text" id="userInput" placeholder="Posez votre question ici..." onkeypress="handleKeyPress(event)" />
-                <button onclick="sendMessage()">➤</button>
-            </div>
-        </section>
-    </main>
-
-    <footer id="footerText">
-        &copy; 2026 Nextalk. Créé par Matumona Makiese Innocent. Tous droits réservés.
-    </footer>
-
-    <script>
-        const chatWindow = document.getElementById("chatWindow");
-        const userInput = document.getElementById("userInput");
-        const settingsPanel = document.getElementById("settingsPanel");
-        const voiceSelect = document.getElementById("voiceSelect");
-
-        let currentLang = "fr";
-        let selectedVoiceName = "";
-
-        const langLocaleMap = {
-            fr: "fr-FR",
-            en: "en-US",
-            pt: "pt-PT",
-            es: "es-ES",
-            zh: "zh-CN"
-        };
-
-        const uiTranslations = {
-            fr: {
-                settingsBtn: "Paramètres",
-                settingsTitle: "Paramètres",
-                langLabel: "Langue",
-                voiceLabel: "Voix",
-                defaultVoice: "Voix par défaut",
-                heroTitle: "Découvrez l'écosystème Nextalk",
-                heroDesc: "La Super App qui combine messagerie ultra-sécurisée, réseau social et marketplace avec paiement sécurisé.",
-                downloadBtn: "Télécharger l'application",
-                botTitle: "Assistant Nextalk",
-                botSub: "Posez-moi n'importe quelle question sur l'application",
-                welcome: 'Bonjour ! Je suis l\'assistant officiel de Nextalk. Je connais toutes les fonctionnalités de l\'application. Que voulez-vous savoir ? (Ex: "Donne-moi tous les détails de Nextalk", "Comment acheter ?", "Qui est le propriétaire ?")',
-                placeholder: "Posez votre question ici...",
-                footer: "&copy; 2026 Nextalk. Créé par Matumona Makiese Innocent. Tous droits réservés."
-            },
-            en: {
-                settingsBtn: "Settings",
-                settingsTitle: "Settings",
-                langLabel: "Language",
-                voiceLabel: "Voice",
-                defaultVoice: "Default voice",
-                heroTitle: "Discover the Nextalk Ecosystem",
-                heroDesc: "The Super App combining ultra-secure messaging, social network, and marketplace with secure payment.",
-                downloadBtn: "Download the app",
-                botTitle: "Nextalk Assistant",
-                botSub: "Ask me any question about the application",
-                welcome: 'Hello! I am the official Nextalk assistant. I know all the features of the application. What would you like to know? (Ex: "Give me all details of Nextalk", "How to buy?", "Who is the owner?")',
-                placeholder: "Ask your question here...",
-                footer: "&copy; 2026 Nextalk. Created by Matumona Makiese Innocent. All rights reserved."
-            },
-            pt: {
-                settingsBtn: "Definições",
-                settingsTitle: "Definições",
-                langLabel: "Idioma",
-                voiceLabel: "Voz",
-                defaultVoice: "Voz padrão",
-                heroTitle: "Descubra o ecossistema Nextalk",
-                heroDesc: "A Super App que combina mensagens ultra-seguras, rede social e marketplace com pagamento seguro.",
-                downloadBtn: "Baixar o aplicativo",
-                botTitle: "Assistente Nextalk",
-                botSub: "Faça-me qualquer pergunta sobre o aplicativo",
-                welcome: 'Olá! Sou o assistente oficial do Nextalk. Conheço todas as funcionalidades do aplicativo. O que você gostaria de saber? (Ex: "Dê-me todos os detalhes do Nextalk", "Como comprar?", "Quem é o proprietário?")',
-                placeholder: "Digite sua pergunta aqui...",
-                footer: "&copy; 2026 Nextalk. Criado por Matumona Makiese Innocent. Todos os direitos reservados."
-            },
-            es: {
-                settingsBtn: "Ajustes",
-                settingsTitle: "Ajustes",
-                langLabel: "Idioma",
-                voiceLabel: "Voz",
-                defaultVoice: "Voz predeterminada",
-                heroTitle: "Descubre el ecosistema Nextalk",
-                heroDesc: "La Super App que combina mensajería ultrasegura, red social y marketplace con pago seguro.",
-                downloadBtn: "Descargar la aplicación",
-                botTitle: "Asistente Nextalk",
-                botSub: "Hazme cualquier pregunta sobre la aplicación",
-                welcome: '¡Hola! Soy el asistente oficial de Nextalk. Conozco todas las funciones de la aplicación. ¿Qué quieres saber? (Ej: "Dame todos los detalles de Nextalk", "¿Cómo comprar?", "¿Quién es el propietario?")',
-                placeholder: "Escribe tu pregunta aquí...",
-                footer: "&copy; 2026 Nextalk. Creado por Matumona Makiese Innocent. Todos los derechos reservados."
-            },
-            zh: {
-                settingsBtn: "设置",
-                settingsTitle: "设置",
-                langLabel: "语言",
-                voiceLabel: "语音",
-                defaultVoice: "默认语音",
-                heroTitle: "探索 Nextalk 生态系统",
-                heroDesc: "集超安全通讯、社交网络和安全支付集市于一体的超级应用。",
-                downloadBtn: "下载应用",
-                botTitle: "Nextalk 助手",
-                botSub: "随时向我询问有关应用的任何问题",
-                welcome: '你好！我是 Nextalk 官方助手。我了解应用的所有功能。你想了解什么？（例如：“给我 Nextalk 的所有详细信息”、“如何购买？”、“所有者是谁？”）',
-                placeholder: "在这里输入你的问题...",
-                footer: "&copy; 2026 Nextalk。由 Matumona Makiese Innocent 创建。保留所有权利。"
-            }
-        };
-
-        function toggleSettingsPanel() {
-            settingsPanel.classList.toggle("open");
-            populateVoices();
-        }
-
-        document.addEventListener("click", function(event) {
-            const navContainer = document.querySelector(".nav-container");
-            if (navContainer && !navContainer.contains(event.target)) {
-                settingsPanel.classList.remove("open");
-            }
-        });
-
-        function populateVoices() {
-            if (!("speechSynthesis" in window)) return;
-            const voices = window.speechSynthesis.getVoices();
-            const t = uiTranslations[currentLang] || uiTranslations.fr;
-            const prevSelection = selectedVoiceName;
-
-            voiceSelect.innerHTML = "";
-            const defaultOpt = document.createElement("option");
-            defaultOpt.value = "";
-            defaultOpt.textContent = t.defaultVoice;
-            voiceSelect.appendChild(defaultOpt);
-
-            voices.forEach((voice) => {
-                const opt = document.createElement("option");
-                opt.value = voice.name;
-                opt.textContent = `${voice.name} (${voice.lang})`;
-                if (voice.name === prevSelection) {
-                    opt.selected = true;
-                }
-                voiceSelect.appendChild(opt);
-            });
-        }
-
-        if ("speechSynthesis" in window) {
-            window.speechSynthesis.onvoiceschanged = populateVoices;
-            populateVoices();
-        }
-
-        function changeAppVoice(voiceName) {
-            selectedVoiceName
